@@ -322,15 +322,7 @@ window.addEventListener('load', () => {
   <div id="seatbelt-buckle"><div class="buckle-button">PRESS</div></div>
 </footer>
 
-<script>
-  const strap = document.getElementById('seatbelt-strap');
-  const buckle = document.getElementById('seatbelt-buckle');
-  window.addEventListener('scroll', () => {
-    const scrollPercent = Math.min(Math.max(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight), 0), 1);
-    strap.style.height = `${scrollPercent * (buckle.getBoundingClientRect().top + 15)}px`;
-    buckle.classList.toggle('buckled', scrollPercent >= 0.99);
-  });
-</script>
+
 
 <div style="height: 100vh"></div>
 </html>
