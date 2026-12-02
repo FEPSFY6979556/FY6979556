@@ -318,6 +318,36 @@ window.addEventListener('load', () => {
   displayTotalWordCount();
 });
 </script>
+<div id="seatbelt-container">
+  <div id="seatbelt-strap"></div>
+  <div id="seatbelt-tongue"><div class="tongue-slot"></div></div>
+</div>
+
+<footer class="page-footer">
+  <div id="seatbelt-buckle" title="Unbuckle & return to top"><div class="buckle-button">PRESS</div></div>
+</footer>
+
+<script>
+  const strap = document.getElementById('seatbelt-strap');
+  const buckle = document.getElementById('seatbelt-buckle');
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+
+    const maxStrapHeight = Math.max(buckle.getBoundingClientRect().top - 25, 0);
+    const currentHeight = Math.min(scrollPercent * maxStrapHeight, maxStrapHeight);
+
+    strap.style.height = `${currentHeight}px`;
+    buckle.classList.toggle('buckled', scrollPercent >= 0.98);
+  });
+
+  buckle.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
 
 
 </html>
