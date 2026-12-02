@@ -428,7 +428,8 @@ window.addEventListener('load', () => {
     if (!isDragging) return;
     const deltaY = e.clientY - dragStartY;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const maxStrapHeight = Math.max(buckle.getBoundingClientRect().top - 25, 1);
+const maxStrapHeight = Math.max(window.innerHeight - 110, 1);
+
     window.scrollTo(0, startScrollY + deltaY * (maxScroll / maxStrapHeight));
   });
 
