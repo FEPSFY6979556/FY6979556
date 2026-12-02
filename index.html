@@ -322,6 +322,23 @@ window.addEventListener('load', () => {
   <div id="seatbelt-buckle"><div class="buckle-button">PRESS</div></div>
 </footer>
 
+<script>
+  const strap = document.getElementById('seatbelt-strap');
+  const buckle = document.getElementById('seatbelt-buckle');
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+
+    // Stop the tongue right inside the buckle (never goes past it)
+    const maxStrapHeight = Math.max(buckle.getBoundingClientRect().top - 25, 0);
+    const currentHeight = Math.min(scrollPercent * maxStrapHeight, maxStrapHeight);
+
+    strap.style.height = `${currentHeight}px`;
+    buckle.classList.toggle('buckled', scrollPercent >= 0.98);
+  });
+</script>
 
 
 <div style="height: 100vh"></div>
