@@ -412,6 +412,29 @@ window.addEventListener('load', () => {
 <script>
   const strap = document.getElementById('seatbelt-strap');
   const buckle = document.getElementById('seatbelt-buckle');
+  const tongue = document.getElementById('seatbelt-tongue');
+  let isDragging = false;
+  let dragStartY = 0;
+  let startScrollY = 0;
+
+  tongue.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    dragStartY = e.clientY;
+    startScrollY = window.scrollY;
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const deltaY = e.clientY - dragStartY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const maxStrapHeight = Math.max(buckle.getBoundingClientRect().top - 25, 1);
+    window.scrollTo(0, startScrollY + deltaY * (maxScroll / maxStrapHeight));
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
 
   window.addEventListener('scroll', () => {
     const scrollTop = window.scrollY;
