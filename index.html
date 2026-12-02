@@ -381,6 +381,25 @@ window.addEventListener('load', () => {
   buckle.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+    function toggleCollision() {
+    const box = document.getElementById('fig1-box');
+    const btn = document.getElementById('sim-toggle');
+    box.classList.toggle('active');
+    
+    if (box.classList.contains('active')) {
+      btn.textContent = '🔄 Reset Normal Driving';
+      btn.style.backgroundColor = '#d92b2b';
+    } else {
+      btn.textContent = '💥 Simulate Frontal Collision';
+      btn.style.backgroundColor = '#1a1a1a';
+      document.querySelectorAll('.hotspot-card').forEach(c => c.classList.remove('open'));
+    }
+  }
+
+  function toggleCard(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
 </script>
 
 
