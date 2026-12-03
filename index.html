@@ -13,21 +13,39 @@
 <!style for tables>
   <style>
    table {
-    font-family: arial, sans-serif;
-    border-collapse: collapse;
-    width: 30%;
+  font-family: 'Consolas', 'Courier New', monospace;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 850px;
+  margin: 20px 0 30px 0;
+}
 
-   }
+th {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  text-align: left;
+  padding: 12px 16px;
+  border: 1px solid #1a1a1a;
+}
 
-   td, th {
-    border: 1px solid #dddddd;
-    text-align: left;
-    padding: 8px;
-   }
+td {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 12px 16px;
+}
 
-   tr:nth-child(even) {
-    background-color: #dddddd;
-   }
+tr {
+  transition: background-color 0.2s ease;
+}
+
+tr:nth-child(even) {
+  background-color: #f4f4f4;
+}
+
+tr:hover {
+  background-color: #ffe8e8;
+}
+
 
 body {
   max-width: 900px;
