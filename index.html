@@ -228,6 +228,17 @@ body.dark-mode .hotspot-card {
   background: rgba(30, 30, 30, 0.96);
   color: #ffffff;
 }
+body, p, h1, h2, h3, table, th, td, a, .hotspot-card {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+body.dark-mode a {
+  color: #66b2ff;
+}
+
+body.dark-mode a:hover {
+  color: #99ccff;
+}
 
 #theme-toggle {
   position: fixed;
